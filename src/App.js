@@ -1,25 +1,97 @@
-import logo from './logo.svg';
-import './App.css';
+// parcial2/src/App.js
+// Componente App que define las rutas y el layout de la aplicación
 
-function App() {
+import { HashRouter, Routes, Route, useLocation } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import ProtectedRoute from "./components/ProtectedRoute";
+import { useEffect } from "react";
+
+import Home from "./pages/Home";
+import Tienda from "./pages/Tienda";
+import Carro from "./pages/Carro";
+import Login from "./pages/Login";
+import Registro from "./pages/Registro";
+import Cuenta from "./pages/Cuenta";
+import Admin from "./pages/Admin";
+import Checkout from "./pages/Checkout";
+
+function Layout() {
+  const location = useLocation();
+  const isAdmin = location.pathname.startsWith("/admin");
+
+useEffect(() => {
+    if (isAdmin) {
+      document.body.classList.add("no-navbar-padding");
+    } else {
+      document.body.classList.remove("no-navbar-padding");
+    }
+  }, [isAdmin]);
+
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      {/* 🔹 Oculta Header/Footer si estamos en /admin */}
+      {!isAdmin && <Header />}
+      <main className={isAdmin ? "p-0" : "container py-4"}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route
+            path="/tienda"
+            element={
+              <ProtectedRoute>
+                <Tienda />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/carro"
+            element={
+              <ProtectedRoute>
+                <Carro />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <ProtectedRoute>
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/login" element={<Login />} />
+          <Route path="/registro" element={<Registro />} />
+          <Route
+            path="/cuenta"
+            element={
+              <ProtectedRoute>
+                <Cuenta />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute role="admin">
+                <Admin />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/admin/*" element={<ProtectedRoute role="admin"><Admin /></ProtectedRoute>} />
+        </Routes>
+        
+      </main>
+      {!isAdmin && <Footer />}
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <HashRouter>
+      <Layout />
+    </HashRouter>
+  );
+}

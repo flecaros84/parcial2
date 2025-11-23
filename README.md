@@ -1,70 +1,141 @@
-# Getting Started with Create React App
+# 🏗️ Parcial 2 — Aplicación React Fullstack
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+## 📋 Descripción General
 
-## Available Scripts
+Este proyecto corresponde al **Parcial 2** del módulo de *Desarrollo Fullstack II*, y consiste en la implementación de una aplicación web React para la empresa **König Arquitectura & Urbanismo**, que incluye una **tienda de planos para autoconstrucción**, un **panel de administración** y un sistema de **gestión de usuarios, pedidos y carrito de compras**.
 
-In the project directory, you can run:
+La aplicación implementa además **pruebas unitarias automatizadas con Jasmine y Karma**, siguiendo las directrices entregadas por el docente.
 
-### `npm start`
+---
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## 🧩 Tecnologías Utilizadas
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Categoría | Herramientas / Frameworks |
+|------------|-----------------------------|
+| **Frontend** | React 19, React Router DOM 7, Bootstrap 5 |
+| **Testing** | Jasmine 5, Karma, React Testing Library |
+| **Transpilador** | Babel 7 (con presets para React y ES2020) |
+| **Gestión de estados** | Hooks personalizados (`useCart`, `useOrders`) |
+| **Estilos** | CSS y Bootstrap Icons |
+| **Persistencia local** | `localStorage` para productos, usuarios y carrito |
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 📁 Estructura del Proyecto
 
-### `npm run build`
+```
+parcial2/
+├── public/
+│   ├── assets/
+│   │   ├── css/
+│   │   └── img/
+│   └── index.html
+├── src/
+│   ├── components/
+│   │   ├── Header.js / Footer.js / ProtectedRoute.js
+│   │   ├── Header.spec.js / Footer.spec.js
+│   ├── hooks/
+│   │   ├── useCart.js / useCart.spec.js
+│   │   ├── useOrders.js
+│   ├── pages/
+│   │   ├── Home.js / Login.js / Cuenta.js / Tienda.js / Checkout.js / Carro.js
+│   │   ├── admin/ (Dashboard, Orders, Inventory, Users)
+│   │   └── Tienda.spec.js
+│   ├── services/
+│   │   └── products.js
+│   ├── App.js / App.test.js
+│   ├── index.js / index.css
+│   └── setupTests.js
+├── spec/
+│   └── helpers/
+│       └── setupTestingLibrary.js
+├── babel.config.json
+├── karma.conf.js
+├── package.json
+└── README.md
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🧠 Funcionalidades Principales
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 🏠 Sitio Público
+- Navegación entre secciones: Inicio, Tienda, Portafolio, Contacto.
+- Catálogo de planos cargado dinámicamente desde `localStorage` con semilla inicial.
+- Carrito de compras persistente, gestionado por el hook `useCart`.
+- Sistema de usuarios con inicio de sesión y vista de cuenta personal.
 
-### `npm run eject`
+### 🧰 Panel de Administración
+- Acceso protegido mediante `ProtectedRoute`.
+- CRUD básico para órdenes, usuarios y planos.
+- Sincronización de datos simulada vía almacenamiento local.
+- Navegación lateral adaptada con React Router DOM.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+---
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 🧪 Pruebas Unitarias (Jasmine + Karma)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Las pruebas unitarias se desarrollaron según la **pauta docente de alcance**, cubriendo renderizado, props, estado y eventos:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+| Tipo de Prueba | Descripción | Archivo |
+|----------------|--------------|----------|
+| **Renderizado Correcto** | Verifica que los componentes principales (`Header`, `Footer`) se rendericen con los datos esperados. | `Header.spec.js`, `Footer.spec.js` |
+| **Props** | Comprueba que los componentes reciban y muestren correctamente los valores de las propiedades (`Footer` → año y nombre). | `Footer.spec.js` |
+| **Gestión de Estado (Hooks)** | Evalúa el cambio del estado interno del carrito (`useCart`) al agregar o eliminar productos. | `useCart.spec.js` |
+| **Simulación de Eventos** | Simula clics en botones para comprobar reacciones de interfaz (`Tienda` → agregar producto). | `Tienda.spec.js` |
+| **Renderizado Condicional (opcional)** | La estructura permite añadir test para mostrar mensajes de “sin productos”. | `Tienda.spec.js` |
 
-## Learn More
+### 💡 Ejemplo de Ejecución
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm test
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Salida esperada:
 
-### Code Splitting
+```
+Chrome Headless (Windows 10): Executed 6 of 6 SUCCESS (0.06 secs)
+TOTAL: 6 SUCCESS
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## ⚙️ Configuración de Testing
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- **Karma** ejecuta los tests en modo `ChromeHeadless`.
+- **Babel** transpila JSX a ES2020.
+- **Jasmine** se usa como framework de assertions.
+- **React Testing Library** maneja renderizado y simulación de eventos.
 
-### Making a Progressive Web App
+Archivos clave:
+- `karma.conf.js` → Configura Karma + Webpack.
+- `babel.config.json` → Define presets `@babel/preset-react`.
+- `setupTestingLibrary.js` → Helpers de compatibilidad con Jasmine.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+---
 
-### Advanced Configuration
+## 🚀 Ejecución del Proyecto
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+```bash
+# Instalar dependencias
+npm install
 
-### Deployment
+# Ejecutar servidor de desarrollo
+npm start
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+# Ejecutar pruebas unitarias
+npm test
 
-### `npm run build` fails to minify
+# Compilar para producción
+npm run build
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+---
+
+## 🧾 Créditos
+
+**Autor:** Fabián Lecaros  
+**Asignatura:** Desarrollo Fullstack II  
+**Docente:** Marcelo Crisostomo  
+**Institución:** DuocUC Puerto Montt
+**Fecha:** Noviembre 2025
